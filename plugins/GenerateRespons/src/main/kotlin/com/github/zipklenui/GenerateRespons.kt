@@ -53,7 +53,7 @@ class GenerateRespons : Plugin() {
                 option("mode", "Preview dulu atau langsung kirim", false, listOf("preview" to "preview", "kirim" to "kirim")),
             ),
         ) { ctx ->
-            fun private(text: String) = CommandsAPI.CommandResult(text, null, false)
+            fun reply(text: String) = CommandsAPI.CommandResult(text, null, false)
 
             val key = settings.getString("apiKey", "").trim()
             if (key.isEmpty()) return@registerCommand private("API key belum diisi. Buka Settings > Plugins > GenerateRespons.")
@@ -88,7 +88,7 @@ class GenerateRespons : Plugin() {
                     else -> settings.getBool("autoSend", false)
                 }
                 if (text.isEmpty()) {
-                    private("AI mengembalikan jawaban kosong, coba lagi.")
+                    reply("AI mengembalikan jawaban kosong, coba lagi.")
                 } else if (send) {
                     CommandsAPI.CommandResult(text)
                 } else {
@@ -96,11 +96,11 @@ class GenerateRespons : Plugin() {
                         Utils.setClipboard("GenerateRespons", text)
                         Utils.showToast("Hasil disalin, tinggal tempel")
                     }
-                    private(text)
+                    reply(text)
                 }
             } catch (e: Throwable) {
                 logger.error(e)
-                private("Gagal: ${e.message?.replace(key, "***")?.take(1500)}")
+                reply("Gagal: ${e.message?.replace(key, "***")?.take(1500)}")
             }
         }
     }
